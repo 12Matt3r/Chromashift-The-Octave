@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CHROMASHIFT: THE OCTAVE</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="ui-layer">
+        <div id="white-flash"></div>
+        <div id="start-screen" class="screen">
+            <div class="logo">CHROMASHIFT</div>
+            <div class="subtitle">THE OCTAVE</div>
+            <button id="start-btn">INITIALIZE CONNECTION</button>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div class="crosshair">+</div>
+            <div id="interaction-prompt" class="hidden"></div>
+            <div id="keys-display">
+                <span class="key-slot" data-color="gold"></span>
+                <span class="key-slot" data-color="red"></span>
+                <span class="key-slot" data-color="green"></span>
+                <span class="key-slot" data-color="blue"></span>
+                <span class="key-slot" data-color="cyan"></span>
+                <span class="key-slot" data-color="orange"></span>
+                <span class="key-slot" data-color="violet"></span>
+            </div>
+        </div>
+
+        <div id="terminal-overlay" class="hidden">
+            <div class="terminal-content">
+                <h2 id="terminal-title">DISTORTION DETECTED</h2>
+                <div id="terminal-body"></div>
+                <input type="text" id="terminal-input" placeholder="> TYPE COMMAND..." autocomplete="off">
+                <div class="terminal-actions">
+                    <button id="launch-sim-btn">ENTER SIMULATION</button>
+                    <button id="close-terminal-btn">CANCEL</button>
+                </div>
+                <!-- Debug option to simulate winning a chapter -->
+                <div class="debug-actions">
+                    <button id="debug-complete-btn" class="secondary">DEBUG: RETRIEVE KEY</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="loading-overlay" class="hidden">
+            <div class="loader"></div>
+            <div id="loading-text">LOADING SIMULATION...</div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://esm.sh/three@0.160.0",
+                "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

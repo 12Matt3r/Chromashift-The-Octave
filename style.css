@@ -1,0 +1,259 @@
+:root {
+    --bg-color: #000;
+    --term-color: #33ff33;
+    --term-bg: #0a0a0a;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Courier New', Courier, monospace;
+    user-select: none;
+}
+
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass to 3D when not interacting with UI */
+}
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 24px;
+}
+
+#navigator-panel {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+#status-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    color: #fff;
+    border: 1px solid #333;
+    font-size: 12px;
+}
+
+#status-panel h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+#key-list {
+    list-style: none;
+    padding: 0;
+}
+
+.key-item {
+    margin: 5px 0;
+    opacity: 0.3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.key-item.acquired {
+    opacity: 1;
+    font-weight: bold;
+    text-shadow: 0 0 5px currentColor;
+}
+
+.key-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+#interaction-prompt {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    text-shadow: 0 0 5px #fff;
+}
+
+#interaction-prompt.visible {
+    opacity: 1;
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: opacity 1s ease-out;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Terminal Overlay */
+#terminal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--term-bg);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--term-color);
+    font-family: 'Courier New', Courier, monospace;
+    pointer-events: auto; /* Enable interaction */
+}
+
+.hidden {
+    display: none !important;
+}
+
+.terminal-container {
+    width: 90%;
+    height: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--term-color);
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(51, 255, 51, 0.2);
+    position: relative;
+    background: rgba(0, 20, 0, 0.9);
+}
+
+#terminal-header {
+    border-bottom: 1px dashed var(--term-color);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#terminal-output {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+    line-height: 1.4;
+    font-size: 14px;
+}
+
+#terminal-input {
+    background: transparent;
+    border: none;
+    border-top: 1px solid #333;
+    color: var(--term-color);
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px;
+    outline: none;
+}
+
+#terminal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: 1px solid var(--term-color);
+    color: var(--term-color);
+    cursor: pointer;
+    padding: 5px 10px;
+}
+#terminal-close:hover {
+    background: var(--term-color);
+    color: #000;
+}
+
+/* Scanlines effect */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 51;
+    opacity: 0.3;
+}
+
+#mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 20;
+    display: none; /* Shown via JS if mobile */
+}
+
+/* Scrollbar for terminal */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #000;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--term-color);
+}

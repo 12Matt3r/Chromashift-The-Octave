@@ -1,0 +1,1 @@
+This file is a placeholder referenced in the original prompt. The logic is now handled dynamically by `adventure.js`.
